@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Little Savings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9FB;
+      --white: #FFFFFF;
+      --soft-pink: #FFE8F1;
+      --pink-border: #FFD3E4;
+      --accent: #EC6B9A;
+      --accent-hover: #D85284;
+      --accent-light: #FDF0F5;
+      --text-main: #4A323D;
+      --text-muted: #9E7B8A;
+      --shadow: 0 8px 24px rgba(236, 107, 154, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .heart-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--soft-pink);
+      border: 1.5px solid var(--pink-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 12px rgba(236, 107, 154, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .goal-btn {
+      padding: 8px 16px;
+      font-size: 0.88rem;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--white);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .piggy {
+      width: 58px;
+      height: 58px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .piggy.bounce {
+      transform: scale(1.18) rotate(-4deg);
+    }
+
+    .saved-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .saved-amount {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .target-amount {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 420px;
+      height: 12px;
+      background: var(--soft-pink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .encouragement {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 1.3em;
+      transition: opacity 0.25s ease;
+    }
+
+    .save-next-btn {
+      padding: 13px 28px;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    /* Day Grid Section */
+    .grid-section {
+      background: var(--white);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .grid-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .count-badge {
+      background: var(--soft-pink);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-border);
+    }
+
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .days-grid {
+        grid-template-columns: repeat(10, 1fr);
+        gap: 9px;
+      }
+    }
+
+    .day-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+      padding: 4px;
+    }
+
+    .day-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .day-tile:active {
+      transform: scale(0.94);
+    }
+
+    .day-tile.boost {
+      background: var(--accent-light);
+    }
+
+    .day-tile.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+      box-shadow: 0 4px 10px rgba(236, 107, 154, 0.25);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .day-tile.done .day-top {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .day-amount {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .day-tile.done .day-amount {
+      color: var(--white);
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 50, 61, 0.28);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 380px;
+      padding: 22px 20px;
+      box-shadow: 0 16px 40px rgba(236, 107, 154, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: var(--soft-pink);
+      border: none;
+      color: var(--accent);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .currency-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .curr-pill {
+      flex: 1;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--white);
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .curr-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-border);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+      background: var(--bg);
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      background: var(--white);
+    }
+
+    .mode-toggle {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--pink-border);
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .preview-box {
+      background: var(--soft-pink);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--white);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-actions .btn-primary {
+      flex: 2;
+      padding: 11px;
+    }
+
+    /* Floating hearts */
+    .float-heart {
+      position: fixed;
+      pointer-events: none;
+      color: var(--accent);
+      font-size: 18px;
+      animation: floatUp 0.9s ease-out forwards;
+      z-index: 100;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-55px) scale(1.25); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="heart-badge">♥</div>
+        <h1>My Little Savings</h1>
+      </div>
+      <button class="btn-primary goal-btn" id="openGoalBtn">+ Goal</button>
+    </header>
+
+    <section class="hero-card">
+      <svg class="piggy" id="piggyMascot" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="56" rx="34" ry="28" fill="#FFD3E4" />
+        <path d="M24 38 C16 24, 30 22, 35 33 Z" fill="#FFB8D4" />
+        <path d="M76 38 C84 24, 70 22, 65 33 Z" fill="#FFB8D4" />
+        <rect x="33" y="78" width="9" height="10" rx="4.5" fill="#FFB8D4" />
+        <rect x="58" y="78" width="9" height="10" rx="4.5" fill="#FFB8D4" />
+        <rect x="43" y="29" width="14" height="4" rx="2" fill="#EC6B9A" />
+        <circle cx="38" cy="52" r="3.5" fill="#4A323D" />
+        <circle cx="62" cy="52" r="3.5" fill="#4A323D" />
+        <circle cx="39" cy="51" r="1.2" fill="#FFFFFF" />
+        <circle cx="63" cy="51" r="1.2" fill="#FFFFFF" />
+        <ellipse cx="30" cy="58" rx="4.5" ry="2.8" fill="#FF9EC4" opacity="0.7" />
+        <ellipse cx="70" cy="58" rx="4.5" ry="2.8" fill="#FF9EC4" opacity="0.7" />
+        <ellipse cx="50" cy="59" rx="10" ry="7.5" fill="#FFB8D4" />
+        <circle cx="46.5" cy="59" r="1.8" fill="#EC6B9A" />
+        <circle cx="53.5" cy="59" r="1.8" fill="#EC6B9A" />
+      </svg>
+
+      <div class="saved-display">
+        <span class="saved-amount" id="savedDisplay">₹0</span>
+        <span class="target-amount" id="targetDisplay">/ ₹10,000</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p class="encouragement" id="encouragementText">Proud of you ♡</p>
+
+      <button class="btn-primary save-next-btn" id="saveNextBtn">Save ₹50 · Day 1</button>
+    </section>
+
+    <section class="grid-section">
+      <div class="grid-header">
+        <div class="grid-title-wrap">
+          <span class="grid-title" id="gridTitle">180 Days</span>
+          <span class="count-badge" id="countBadge">0 / 180</span>
+        </div>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="left">Left</button>
+          <button class="filter-pill" data-filter="done">Done</button>
+        </div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </section>
+  </div>
+
+  <!-- Goal Modal -->
+  <div class="modal-backdrop" id="goalModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Set Little Goal</h2>
+        <button class="close-btn" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="currency-row" id="currencyRow">
+        <button class="curr-pill active" data-curr="₹">₹</button>
+        <button class="curr-pill" data-curr="$">$</button>
+        <button class="curr-pill" data-curr="€">€</button>
+        <button class="curr-pill" data-curr="£">£</button>
+      </div>
+
+      <div class="field">
+        <label>Target Amount</label>
+        <input type="number" id="targetInput" min="10" step="10" value="10000" />
+      </div>
+
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="modeDaysBtn">By Days</button>
+        <button class="mode-btn" id="modeDailyBtn">By Daily</button>
+      </div>
+
+      <div class="field">
+        <label id="paramLabel">Number of Days</label>
+        <input type="number" id="paramInput" min="1" max="1000" value="180" />
+      </div>
+
+      <div class="preview-box" id="previewBox">160 × ₹50 + 20 × ₹100</div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="resetBtn">Reset</button>
+        <button class="btn-primary" id="startGoalBtn">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'my_little_savings_v1';
+
+    const MESSAGES = [
+      "Proud of you ♡",
+      "So proud of you ♡",
+      "Look at you saving ♡",
+      "You're doing amazing ♡",
+      "Little steps add up ♡",
+      "Keep going, cutie ♡"
+    ];
+
+    function buildDefaultBoxes() {
+      const list = [];
+      for (let i = 1; i <= 180; i++) {
+        list.push({
+          day: i,
+          amount: i % 9 === 0 ? 100 : 50,
+          done: false
+        });
+      }
+      return list;
+    }
+
+    function generateSmartSplit(target, mode, param) {
+      target = Math.max(10, Math.round(target));
+      let days = 180;
+
+      if (mode === 'days') {
+        days = Math.min(730, Math.max(2, Math.round(param)));
+      } else {
+        const daily = Math.max(1, Math.round(param));
+        days = Math.min(730, Math.max(2, Math.round(target / daily)));
+      }
+
+      if (target === 10000 && days === 180) {
+        return buildDefaultBoxes();
+      }
+
+      const rawAvg = target / days;
+      const step = rawAvg >= 500 ? 50 : rawAvg >= 100 ? 10 : rawAvg >= 20 ? 5 : 1;
+      let base = Math.floor(rawAvg / step) * step;
+      if (base <= 0) base = 1;
+
+      let remainder = target - base * days;
+      const amounts = new Array(days).fill(base);
+
+      if (remainder > 0) {
+        const boostCount = Math.min(days, Math.max(1, Math.round(days * 0.15)));
+        const boostExtra = Math.floor(remainder / boostCount);
+        let leftover = remainder - boostExtra * boostCount;
+
+        for (let b = 0; b < boostCount; b++) {
+          const idx = Math.min(days - 1, Math.floor(((b + 1) * days) / (boostCount + 1)));
+          amounts[idx] += boostExtra;
+        }
+        let cursor = days - 1;
+        while (leftover > 0) {
+          amounts[cursor] += 1;
+          leftover--;
+          cursor = cursor > 0 ? cursor - 1 : days - 1;
+        }
+      }
+
+      return amounts.map((amt, idx) => ({
+        day: idx + 1,
+        amount: amt,
+        done: false
+      }));
+    }
+
+    let state = {
+      currency: '₹',
+      target: 10000,
+      boxes: buildDefaultBoxes(),
+      filter: 'all',
+      msgIndex: 0
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.boxes) && saved.boxes.length > 0) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    function spawnHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.className = 'float-heart';
+      heart.textContent = '♥';
+      heart.style.left = `${x - 8}px`;
+      heart.style.top = `${y - 12}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 900);
+    }
+
+    function formatMoney(num) {
+      return `${state.currency}${num.toLocaleString()}`;
+    }
+
+    function render() {
+      const totalSaved = state.boxes.reduce((sum, b) => sum + (b.done ? b.amount : 0), 0);
+      const totalTarget = state.boxes.reduce((sum, b) => sum + b.amount, 0);
+      const doneCount = state.boxes.filter(b => b.done).length;
+      const totalDays = state.boxes.length;
+      const pct = totalTarget > 0 ? Math.min(100, (totalSaved / totalTarget) * 100) : 0;
+
+      document.getElementById('savedDisplay').textContent = formatMoney(totalSaved);
+      document.getElementById('targetDisplay').textContent = `/ ${formatMoney(totalTarget)}`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('gridTitle').textContent = `${totalDays} Days`;
+      document.getElementById('countBadge').textContent = `${doneCount} / ${totalDays}`;
+
+      const nextBox = state.boxes.find(b => !b.done);
+      const saveNextBtn = document.getElementById('saveNextBtn');
+      const encText = document.getElementById('encouragementText');
+
+      if (nextBox) {
+        saveNextBtn.textContent = `Save ${formatMoney(nextBox.amount)} · Day ${nextBox.day}`;
+        saveNextBtn.disabled = false;
+        encText.textContent = MESSAGES[state.msgIndex % MESSAGES.length];
+      } else {
+        saveNextBtn.textContent = 'Goal Reached ♥';
+        encText.textContent = 'You did it! So proud of you ♡';
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.filter === state.filter);
+      });
+
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+
+      const minAmount = Math.min(...state.boxes.map(b => b.amount));
+      const visible = state.boxes.filter(b => {
+        if (state.filter === 'left') return !b.done;
+        if (state.filter === 'done') return b.done;
+        return true;
+      });
+
+      if (visible.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-msg';
+        empty.textContent = state.filter === 'done' ? 'Tap any day to start saving ♡' : 'All days completed ♥';
+        grid.appendChild(empty);
+        return;
+      }
+
+      visible.forEach(box => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'day-tile' + (box.done ? ' done' : '') + (!box.done && box.amount > minAmount ? ' boost' : '');
+        tile.innerHTML = `
+          <span class="day-top">Day ${box.day} ${box.done ? '♥' : '♡'}</span>
+          <span class="day-amount">${formatMoney(box.amount)}</span>
+        `;
+        tile.addEventListener('click', (e) => toggleDay(box.day, e.clientX, e.clientY));
+        grid.appendChild(tile);
+      });
+    }
+
+    function toggleDay(dayNum, x, y) {
+      const box = state.boxes.find(b => b.day === dayNum);
+      if (!box) return;
+      box.done = !box.done;
+
+      if (box.done) {
+        state.msgIndex = (state.msgIndex + 1) % MESSAGES.length;
+        playChime();
+        if (x && y) spawnHeart(x, y);
+        const piggy = document.getElementById('piggyMascot');
+        piggy.classList.add('bounce');
+        setTimeout(() => piggy.classList.remove('bounce'), 320);
+      }
+
+      saveState();
+      render();
+    }
+
+    document.getElementById('saveNextBtn').addEventListener('click', (e) => {
+      const nextBox = state.boxes.find(b => !b.done);
+      if (nextBox) {
+        const rect = e.target.getBoundingClientRect();
+        toggleDay(nextBox.day, rect.left + rect.width / 2, rect.top);
+      }
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        state.filter = pill.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('goalModal');
+    const targetInput = document.getElementById('targetInput');
+    const paramInput = document.getElementById('paramInput');
+    const paramLabel = document.getElementById('paramLabel');
+    const previewBox = document.getElementById('previewBox');
+    let modalMode = 'days';
+    let modalCurrency = state.currency;
+
+    function updatePreview() {
+      const t = Math.max(10, Number(targetInput.value) || 10000);
+      const p = Math.max(1, Number(paramInput.value) || (modalMode === 'days' ? 180 : 50));
+      const sample = generateSmartSplit(t, modalMode, p);
+      const counts = {};
+      sample.forEach(b => { counts[b.amount] = (counts[b.amount] || 0) + 1; });
+      const parts = Object.entries(counts)
+        .sort((a, b) => Number(a[0]) - Number(b[0]))
+        .map(([amt, cnt]) => `${cnt} × ${modalCurrency}${Number(amt).toLocaleString()}`);
+      previewBox.textContent = `${sample.length} days · ${parts.join(' + ')}`;
+    }
+
+    document.getElementById('openGoalBtn').addEventListener('click', () => {
+      modalCurrency = state.currency;
+      targetInput.value = state.target;
+      modalMode = 'days';
+      document.getElementById('modeDaysBtn').classList.add('active');
+      document.getElementById('modeDailyBtn').classList.remove('active');
+      paramLabel.textContent = 'Number of Days';
+      paramInput.value = state.boxes.length;
+      document.querySelectorAll('.curr-pill').forEach(c => {
+        c.classList.toggle('active', c.dataset.curr === modalCurrency);
+      });
+      updatePreview();
+      modal.classList.add('open');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.querySelectorAll('.curr-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalCurrency = btn.dataset.curr;
+        document.querySelectorAll('.curr-pill').forEach(c => c.classList.toggle('active', c === btn));
+        updatePreview();
+      });
+    });
+
+    document.getElementById('modeDaysBtn').addEventListener('click', () => {
+      modalMode = 'days';
+      document.getElementById('modeDaysBtn').classList.add('active');
+      document.getElementById('modeDailyBtn').classList.remove('active');
+      paramLabel.textContent = 'Number of Days';
+      paramInput.value = 180;
+      updatePreview();
+    });
+
+    document.getElementById('modeDailyBtn').addEventListener('click', () => {
+      modalMode = 'daily';
+      document.getElementById('modeDailyBtn').classList.add('active');
+      document.getElementById('modeDaysBtn').classList.remove('active');
+      paramLabel.textContent = 'Little Daily Amount';
+      paramInput.value = 50;
+      updatePreview();
+    });
+
+    targetInput.addEventListener('input', updatePreview);
+    paramInput.addEventListener('input', updatePreview);
+
+    document.getElementById('startGoalBtn').addEventListener('click', () => {
+      const t = Math.max(10, Number(targetInput.value) || 10000);
+      const p = Math.max(1, Number(paramInput.value) || 180);
+      state.currency = modalCurrency;
+      state.target = t;
+      state.boxes = generateSmartSplit(t, modalMode, p);
+      state.filter = 'all';
+      state.msgIndex = 0;
+      saveState();
+      render();
+      modal.classList.remove('open');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.boxes.forEach(b => { b.done = false; });
+      state.msgIndex = 0;
+      saveState();
+      render();
+      modal.classList.remove('open');
+    });
+
+    render();
+  </script>
+</body>
+</html>
